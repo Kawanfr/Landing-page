@@ -1,0 +1,137 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #050505; /* preto quase absoluto */
+    color: #e0e0e0; /* Branco "sujo" (menos agressivo aos olhos) */
+    font-family: 'Courier New', monospace; /* fonte estilo máquina de escrever */
+    height: 100vh; /* Ocupa a altura total da tela */
+    display: flex; /* Prepara para centralizar o conteúdo */
+    flex-direction: column; /* Organiza itens em coluna */
+    justify-content: center; /* Centraliza verticalmente */
+    align-items: center; /* Centraliza horizontalmente */
+    overflow: hidden; /* Evita scroll */
+}
+
+/* Área de texto principal */
+.message-area {
+    font-size: 1.5rem; /* Tamanho da fonte para melhor leitura */
+    text-align: center; /* Centraliza o texto */
+    padding: 20px; /* Espaçamento interno */
+    line-height: 1.6; /* Espaçamento entre linhas */
+    max-width: 600px; /* Limita a largura para melhor legibilidade */
+    min-height: 120px; /* Evita deslocamento ao digitar */
+    position: relative; /* Garante que o texto fique sobre as faixas */
+    z-index: 10;
+}
+
+/* O cursor piscando */
+.cursor {
+    display: inline-block;
+    font-weight: bold;
+    color: #00ff41; /* Verde neon */
+    animation: piscar 1s infinite; /* Animação de piscar */
+    margin-left: 5px;
+}
+
+/* Rodapé (logo Dive) */
+.footer {
+    position: absolute; /*fixa no lugar */
+    bottom: 30px; /* 30px do fundo da tela */
+    font-size: 0.8rem; /* Tamanho menor para o rodapé */
+    opacity: 0.3; /* Deixa o rodapé mais discreto */
+    letter-spacing: 4px; /* Espaçamento entre letras para um visual mais tecnológico */
+    text-transform: uppercase; /* Letras maiúsculas */
+    z-index: 10; /* Garante que fique sobre as faixas */
+}
+
+/* animação do cursor */
+@keyframes piscar {
+    0%, 100% {opacity: 1;} /* Cursor visível */
+    50% {opacity: 0;} /* Cursor invisível */
+}
+
+/* ajuste para celulares pequenos */
+@media (max-width: 400px) {
+    .message-area {
+        font-size: 1.2rem; /* Reduz o tamanho da fonte para telas menores */
+    }
+}
+
+/* Respeita preferências de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .cursor {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* Faixas Neon Decorativas */
+.neon-stripe {
+    position: absolute;
+    background-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.4);
+    opacity: 0.25; /* Mais visível */
+    z-index: 1; /* Garante que fique visível (acima do fundo, abaixo do texto) */
+    pointer-events: none; /* Não interfere em cliques */
+    border-radius: 2px;
+}
+
+.stripe-1 {
+    width: 2px;
+    height: 60vh; /* Altura relativa à tela */
+    left: 10%;
+    top: -10%;
+    transform: rotate(15deg);
+}
+
+.stripe-2 {
+    width: 40vw; /* Largura relativa à tela */
+    height: 2px;
+    right: -5%;
+    bottom: 20%;
+    transform: rotate(-10deg);
+}
+
+.stripe-3 {
+    width: 2px;
+    height: 30vh;
+    right: 20%;
+    top: 15%;
+    transform: rotate(45deg);
+}
+
+.stripe-4 {
+    width: 50vw;
+    height: 2px;
+    top: 5%;
+    left: -10%;
+    transform: rotate(3deg);
+}
+
+.stripe-5 {
+    width: 2px;
+    height: 40vh;
+    bottom: -5%;
+    left: 45%;
+    transform: rotate(12deg);
+}
+
+.stripe-6 {
+    width: 25vw;
+    height: 2px;
+    top: 60%;
+    left: -5%;
+    transform: rotate(-20deg);
+}
+
+.stripe-7 {
+    width: 2px;
+    height: 25vh;
+    top: 35%;
+    right: 10%;
+    transform: rotate(-5deg);
+}
